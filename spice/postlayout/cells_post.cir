@@ -1,0 +1,207 @@
+Ridhim-2025102075 Q5 every cell schematic vs post-layout
+.include ../models/tsmc180.txt
+.include ../models/magic_models.txt
+.include ../cells/cells.sp
+Vdd vdd 0 1.8
+Vin in 0 PULSE(0 1.8 1n 50p 50p 1950p 4n)
+Vinb inb 0 PULSE(1.8 0 1n 50p 50p 1950p 4n)
+Vhi hi 0 1.8
+Vlo lo 0 0
+.include inv2_lay.spice
+.include inv4_lay.spice
+.include inv16_lay.spice
+.include nand2x2_lay.spice
+.include nand2x4_lay.spice
+.include nor2x4_lay.spice
+.include xor2s_lay.spice
+.include carry1_lay.spice
+.include carry2_lay.spice
+.include carry3_lay.spice
+.include carry4_lay.spice
+.subckt W_INV2 in out
+Xl out in 0 vdd inv2_lay
+.ends
+
+.subckt W_INV4 in out
+Xl out in 0 vdd inv4_lay
+.ends
+
+.subckt W_INV16 in out
+Xl in out 0 vdd inv16_lay
+.ends
+
+.subckt W_NAND2X2 a b y
+Xl y b a 0 vdd nand2x2_lay
+.ends
+
+.subckt W_NAND2X4 a b y
+Xl y b a 0 vdd nand2x4_lay
+.ends
+
+.subckt W_NOR2X4 a b y
+Xl b y a 0 vdd nor2x4_lay
+.ends
+
+.subckt W_XOR2 x xb y yb out
+Xl out x yb xb y 0 vdd xor2s_lay
+.ends
+
+.subckt W_CARRY1 g0 p0 c0 cb
+Xl cb c0 g0 p0 0 vdd carry1_lay
+.ends
+
+.subckt W_CARRY2 g0 g1 p0 p1 c0 cb
+Xl cb g1 p0 c0 g0 p1 0 vdd carry2_lay
+.ends
+
+.subckt W_CARRY3 g0 g1 g2 p0 p1 p2 c0 cb
+Xl p1 p2 g0 p0 c0 g1 cb g2 0 vdd carry3_lay
+.ends
+
+.subckt W_CARRY4 g0 g1 g2 g3 p0 p1 p2 p3 c0 cb
+Xl cb g3 p2 p1 p0 c0 g0 g1 p3 g2 0 vdd carry4_lay
+.ends
+
+XsINV2 in s_inv2 INV2
+XsINV2ld s_inv2 s_inv2_ld INV4
+XlINV2 in l_inv2 W_INV2
+XlINV2ld l_inv2 l_inv2_ld INV4
+XsINV4 in s_inv4 INV4
+XsINV4ld s_inv4 s_inv4_ld INV4
+XlINV4 in l_inv4 W_INV4
+XlINV4ld l_inv4 l_inv4_ld INV4
+XsINV16 in s_inv16 INV16
+XsINV16ld s_inv16 s_inv16_ld INV4
+XlINV16 in l_inv16 W_INV16
+XlINV16ld l_inv16 l_inv16_ld INV4
+XsNAND2X2 in hi s_nand2x2 NAND2X2
+XsNAND2X2ld s_nand2x2 s_nand2x2_ld INV4
+XlNAND2X2 in hi l_nand2x2 W_NAND2X2
+XlNAND2X2ld l_nand2x2 l_nand2x2_ld INV4
+XsNAND2X4 in hi s_nand2x4 NAND2X4
+XsNAND2X4ld s_nand2x4 s_nand2x4_ld INV4
+XlNAND2X4 in hi l_nand2x4 W_NAND2X4
+XlNAND2X4ld l_nand2x4 l_nand2x4_ld INV4
+XsNOR2X4 in lo s_nor2x4 NOR2X4
+XsNOR2X4ld s_nor2x4 s_nor2x4_ld INV4
+XlNOR2X4 in lo l_nor2x4 W_NOR2X4
+XlNOR2X4ld l_nor2x4 l_nor2x4_ld INV4
+XsXOR2 in inb lo hi s_xor2 XOR2
+XsXOR2ld s_xor2 s_xor2_ld INV4
+XlXOR2 in inb lo hi l_xor2 W_XOR2
+XlXOR2ld l_xor2 l_xor2_ld INV4
+XsCARRY1 lo hi in s_carry1 CARRY1
+XsCARRY1ld s_carry1 s_carry1_ld INV4
+XlCARRY1 lo hi in l_carry1 W_CARRY1
+XlCARRY1ld l_carry1 l_carry1_ld INV4
+XsCARRY2 lo lo hi hi in s_carry2 CARRY2
+XsCARRY2ld s_carry2 s_carry2_ld INV4
+XlCARRY2 lo lo hi hi in l_carry2 W_CARRY2
+XlCARRY2ld l_carry2 l_carry2_ld INV4
+XsCARRY3 lo lo lo hi hi hi in s_carry3 CARRY3
+XsCARRY3ld s_carry3 s_carry3_ld INV4
+XlCARRY3 lo lo lo hi hi hi in l_carry3 W_CARRY3
+XlCARRY3ld l_carry3 l_carry3_ld INV4
+XsCARRY4 lo lo lo lo hi hi hi hi in s_carry4 CARRY4
+XsCARRY4ld s_carry4 s_carry4_ld INV4
+XlCARRY4 lo lo lo lo hi hi hi hi in l_carry4 W_CARRY4
+XlCARRY4ld l_carry4 l_carry4_ld INV4
+.tran 1p 4n
+.option noinit
+.control
+run
+set curplottitle="Ridhim-2025102075-Q5-cells-schematic-vs-post-layout"
+plot v(in) v(s_carry4)+2 v(l_carry4)+2 v(s_xor2)+4 v(l_xor2)+4 v(s_nor2x4)+6 v(l_nor2x4)+6
+meas tran s_inv2_f trig v(in) val=0.9 rise=1 targ v(s_inv2) val=0.9 cross=1
+meas tran s_inv2_r trig v(in) val=0.9 fall=1 targ v(s_inv2) val=0.9 cross=2
+meas tran l_inv2_f trig v(in) val=0.9 rise=1 targ v(l_inv2) val=0.9 cross=1
+meas tran l_inv2_r trig v(in) val=0.9 fall=1 targ v(l_inv2) val=0.9 cross=2
+meas tran s_inv4_f trig v(in) val=0.9 rise=1 targ v(s_inv4) val=0.9 cross=1
+meas tran s_inv4_r trig v(in) val=0.9 fall=1 targ v(s_inv4) val=0.9 cross=2
+meas tran l_inv4_f trig v(in) val=0.9 rise=1 targ v(l_inv4) val=0.9 cross=1
+meas tran l_inv4_r trig v(in) val=0.9 fall=1 targ v(l_inv4) val=0.9 cross=2
+meas tran s_inv16_f trig v(in) val=0.9 rise=1 targ v(s_inv16) val=0.9 cross=1
+meas tran s_inv16_r trig v(in) val=0.9 fall=1 targ v(s_inv16) val=0.9 cross=2
+meas tran l_inv16_f trig v(in) val=0.9 rise=1 targ v(l_inv16) val=0.9 cross=1
+meas tran l_inv16_r trig v(in) val=0.9 fall=1 targ v(l_inv16) val=0.9 cross=2
+meas tran s_nand2x2_f trig v(in) val=0.9 rise=1 targ v(s_nand2x2) val=0.9 cross=1
+meas tran s_nand2x2_r trig v(in) val=0.9 fall=1 targ v(s_nand2x2) val=0.9 cross=2
+meas tran l_nand2x2_f trig v(in) val=0.9 rise=1 targ v(l_nand2x2) val=0.9 cross=1
+meas tran l_nand2x2_r trig v(in) val=0.9 fall=1 targ v(l_nand2x2) val=0.9 cross=2
+meas tran s_nand2x4_f trig v(in) val=0.9 rise=1 targ v(s_nand2x4) val=0.9 cross=1
+meas tran s_nand2x4_r trig v(in) val=0.9 fall=1 targ v(s_nand2x4) val=0.9 cross=2
+meas tran l_nand2x4_f trig v(in) val=0.9 rise=1 targ v(l_nand2x4) val=0.9 cross=1
+meas tran l_nand2x4_r trig v(in) val=0.9 fall=1 targ v(l_nand2x4) val=0.9 cross=2
+meas tran s_nor2x4_f trig v(in) val=0.9 rise=1 targ v(s_nor2x4) val=0.9 cross=1
+meas tran s_nor2x4_r trig v(in) val=0.9 fall=1 targ v(s_nor2x4) val=0.9 cross=2
+meas tran l_nor2x4_f trig v(in) val=0.9 rise=1 targ v(l_nor2x4) val=0.9 cross=1
+meas tran l_nor2x4_r trig v(in) val=0.9 fall=1 targ v(l_nor2x4) val=0.9 cross=2
+meas tran s_xor2_f trig v(in) val=0.9 rise=1 targ v(s_xor2) val=0.9 cross=1
+meas tran s_xor2_r trig v(in) val=0.9 fall=1 targ v(s_xor2) val=0.9 cross=2
+meas tran l_xor2_f trig v(in) val=0.9 rise=1 targ v(l_xor2) val=0.9 cross=1
+meas tran l_xor2_r trig v(in) val=0.9 fall=1 targ v(l_xor2) val=0.9 cross=2
+meas tran s_carry1_f trig v(in) val=0.9 rise=1 targ v(s_carry1) val=0.9 cross=1
+meas tran s_carry1_r trig v(in) val=0.9 fall=1 targ v(s_carry1) val=0.9 cross=2
+meas tran l_carry1_f trig v(in) val=0.9 rise=1 targ v(l_carry1) val=0.9 cross=1
+meas tran l_carry1_r trig v(in) val=0.9 fall=1 targ v(l_carry1) val=0.9 cross=2
+meas tran s_carry2_f trig v(in) val=0.9 rise=1 targ v(s_carry2) val=0.9 cross=1
+meas tran s_carry2_r trig v(in) val=0.9 fall=1 targ v(s_carry2) val=0.9 cross=2
+meas tran l_carry2_f trig v(in) val=0.9 rise=1 targ v(l_carry2) val=0.9 cross=1
+meas tran l_carry2_r trig v(in) val=0.9 fall=1 targ v(l_carry2) val=0.9 cross=2
+meas tran s_carry3_f trig v(in) val=0.9 rise=1 targ v(s_carry3) val=0.9 cross=1
+meas tran s_carry3_r trig v(in) val=0.9 fall=1 targ v(s_carry3) val=0.9 cross=2
+meas tran l_carry3_f trig v(in) val=0.9 rise=1 targ v(l_carry3) val=0.9 cross=1
+meas tran l_carry3_r trig v(in) val=0.9 fall=1 targ v(l_carry3) val=0.9 cross=2
+meas tran s_carry4_f trig v(in) val=0.9 rise=1 targ v(s_carry4) val=0.9 cross=1
+meas tran s_carry4_r trig v(in) val=0.9 fall=1 targ v(s_carry4) val=0.9 cross=2
+meas tran l_carry4_f trig v(in) val=0.9 rise=1 targ v(l_carry4) val=0.9 cross=1
+meas tran l_carry4_r trig v(in) val=0.9 fall=1 targ v(l_carry4) val=0.9 cross=2
+echo
+echo "===== avg tpd = (tpHL+tpLH)/2 : schematic vs post-layout ====="
+echo "  cell        schematic(ps)   layout(ps)   increase(%)"
+let a_inv2 = 0.5e12*(s_inv2_f+s_inv2_r)
+let b_inv2 = 0.5e12*(l_inv2_f+l_inv2_r)
+let p_inv2 = 100*(b_inv2-a_inv2)/a_inv2
+echo "  inv2        $&a_inv2   $&b_inv2   $&p_inv2"
+let a_inv4 = 0.5e12*(s_inv4_f+s_inv4_r)
+let b_inv4 = 0.5e12*(l_inv4_f+l_inv4_r)
+let p_inv4 = 100*(b_inv4-a_inv4)/a_inv4
+echo "  inv4        $&a_inv4   $&b_inv4   $&p_inv4"
+let a_inv16 = 0.5e12*(s_inv16_f+s_inv16_r)
+let b_inv16 = 0.5e12*(l_inv16_f+l_inv16_r)
+let p_inv16 = 100*(b_inv16-a_inv16)/a_inv16
+echo "  inv16       $&a_inv16   $&b_inv16   $&p_inv16"
+let a_nand2x2 = 0.5e12*(s_nand2x2_f+s_nand2x2_r)
+let b_nand2x2 = 0.5e12*(l_nand2x2_f+l_nand2x2_r)
+let p_nand2x2 = 100*(b_nand2x2-a_nand2x2)/a_nand2x2
+echo "  nand2x2     $&a_nand2x2   $&b_nand2x2   $&p_nand2x2"
+let a_nand2x4 = 0.5e12*(s_nand2x4_f+s_nand2x4_r)
+let b_nand2x4 = 0.5e12*(l_nand2x4_f+l_nand2x4_r)
+let p_nand2x4 = 100*(b_nand2x4-a_nand2x4)/a_nand2x4
+echo "  nand2x4     $&a_nand2x4   $&b_nand2x4   $&p_nand2x4"
+let a_nor2x4 = 0.5e12*(s_nor2x4_f+s_nor2x4_r)
+let b_nor2x4 = 0.5e12*(l_nor2x4_f+l_nor2x4_r)
+let p_nor2x4 = 100*(b_nor2x4-a_nor2x4)/a_nor2x4
+echo "  nor2x4      $&a_nor2x4   $&b_nor2x4   $&p_nor2x4"
+let a_xor2 = 0.5e12*(s_xor2_f+s_xor2_r)
+let b_xor2 = 0.5e12*(l_xor2_f+l_xor2_r)
+let p_xor2 = 100*(b_xor2-a_xor2)/a_xor2
+echo "  xor2        $&a_xor2   $&b_xor2   $&p_xor2"
+let a_carry1 = 0.5e12*(s_carry1_f+s_carry1_r)
+let b_carry1 = 0.5e12*(l_carry1_f+l_carry1_r)
+let p_carry1 = 100*(b_carry1-a_carry1)/a_carry1
+echo "  carry1      $&a_carry1   $&b_carry1   $&p_carry1"
+let a_carry2 = 0.5e12*(s_carry2_f+s_carry2_r)
+let b_carry2 = 0.5e12*(l_carry2_f+l_carry2_r)
+let p_carry2 = 100*(b_carry2-a_carry2)/a_carry2
+echo "  carry2      $&a_carry2   $&b_carry2   $&p_carry2"
+let a_carry3 = 0.5e12*(s_carry3_f+s_carry3_r)
+let b_carry3 = 0.5e12*(l_carry3_f+l_carry3_r)
+let p_carry3 = 100*(b_carry3-a_carry3)/a_carry3
+echo "  carry3      $&a_carry3   $&b_carry3   $&p_carry3"
+let a_carry4 = 0.5e12*(s_carry4_f+s_carry4_r)
+let b_carry4 = 0.5e12*(l_carry4_f+l_carry4_r)
+let p_carry4 = 100*(b_carry4-a_carry4)/a_carry4
+echo "  carry4      $&a_carry4   $&b_carry4   $&p_carry4"
+.endc
+.end

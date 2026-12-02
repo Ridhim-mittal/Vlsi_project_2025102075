@@ -1,0 +1,38 @@
+* SPICE3 file created from carry1_lay.ext - technology: scmos
+
+.subckt carry1_lay cb c0 g0 p0 gnd vdd
+M1000 vdd p0 a_13_180# vdd pfet w=1.44u l=0.18u
++  ad=2.2032p pd=5.94u as=3.6288p ps=10.8u
+M1001 a_13_180# g0 cb vdd pfet w=1.44u l=0.18u
++  ad=0p pd=0u as=1.4256p ps=4.86u
+M1002 a_13_180# c0 vdd vdd pfet w=1.44u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1003 cb g0 gnd Gnd nfet w=0.36u l=0.18u
++  ad=0.9072p pd=4.5u as=1.1097p ps=6.3u
+M1004 gnd c0 a_32_0# Gnd nfet w=0.72u l=0.18u
++  ad=0p pd=0u as=0.4536p ps=2.7u
+M1005 a_32_0# p0 cb Gnd nfet w=0.72u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+C0 c0 a_13_180# 0.35fF
+C1 cb gnd 0.02fF
+C2 g0 a_13_180# 0.25fF
+C3 c0 p0 0.32fF
+C4 c0 vdd 0.09fF
+C5 p0 g0 0.33fF
+C6 c0 cb 0.01fF
+C7 g0 vdd 0.09fF
+C8 cb g0 0.53fF
+C9 p0 a_13_180# 0.38fF
+C10 a_13_180# vdd 0.31fF
+C11 c0 g0 0.16fF
+C12 p0 vdd 0.09fF
+C13 cb p0 0.18fF
+C14 cb vdd 0.20fF
+C15 gnd Gnd 0.18fF
+C16 cb Gnd 0.93fF
+C17 c0 Gnd 0.49fF
+C18 p0 Gnd 0.74fF
+C19 g0 Gnd 0.76fF
+C20 vdd Gnd 0.03fF
+C21 a_13_180# Gnd 2.25fF
+.ends

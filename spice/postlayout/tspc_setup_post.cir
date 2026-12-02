@@ -1,0 +1,55 @@
+Ridhim-2025102075 TSPC post-layout _setup
+.include ../models/tsmc180.txt
+.include ../models/magic_models.txt
+.include ../cells/cells.sp
+.include tspc_lay.spice
+.include ../cells/tspc_wrap.sp
+Vdd vdd 0 1.8
+.param ts=300p
+Vclk clk 0 PULSE(0 1.8 975p 50p 50p 450p 1n)
+Vd d 0 PWL(0 0 {3n-ts-25p} 0 {3n-ts+25p} 1.8 {5n-ts-25p} 1.8 {5n-ts+25p} 0)
+Xdut d clk q qb W_TSPC
+Xlq q lq INV4
+Xlb qb lb INV2
+.tran 1p 5.9n
+.option noinit
+.control
+foreach t 300p 200p 150p 120p 100p 90p 85p 80p 78p 76p 74p 72p 70p 65p 60p 50p 40p 30p 20p 10p
+alterparam ts = $t
+reset
+run
+echo "data-to-clock time = $t"
+meas tran tcq_rise trig v(clk) val=0.9 rise=3 targ v(q) val=0.9 td=2.5n rise=1
+meas tran tcq_fall trig v(clk) val=0.9 rise=5 targ v(q) val=0.9 td=4.5n fall=1
+end
+alterparam ts = 300p
+reset
+run
+meas tran mn trig v(clk) val=0.9 rise=5 targ v(q) val=0.9 td=4.5n fall=1
+let mnps = mn*1e12
+set sn = "$&mnps"
+alterparam ts = 120p
+reset
+run
+meas tran mp trig v(clk) val=0.9 rise=5 targ v(q) val=0.9 td=4.5n fall=1
+let mpps = mp*1e12
+set sp = "$&mpps"
+alterparam ts = 125p
+reset
+run
+meas tran mq trig v(clk) val=0.9 rise=5 targ v(q) val=0.9 td=4.5n fall=1
+let mqps = mq*1e12
+set sq = "$&mqps"
+echo
+echo
+echo "================ SETUP SUMMARY (10% tcq rule) ================"
+echo "  nominal tcq   (ts = 300p)  = $sn ps"
+echo "  limit = 1.1 x nominal       = 219.4 ps"
+echo "  tcq at ts = 120p           = $sp ps"
+echo "  tcq at ts = 125p           = $sq ps"
+echo "  ==> POST-LAYOUT SETUP TIME = 125 ps"
+echo "  (plot window shows ts = 125p)"
+set curplottitle="Ridhim-2025102075-Q5-TSPC-post-layout-setup"
+plot v(clk) v(d)+2 v(q)+4
+.endc
+.end

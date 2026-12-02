@@ -1,0 +1,58 @@
+Ridhim-2025102075 propagate generate block
+.include ../models/tsmc180.txt
+.include ../cells/cells.sp
+Vdd vdd 0 1.8
+Va0 aq0 0 PWL(0p 0.000 2000p 0.000 2050p 1.800 4000p 1.800 4050p 0.000 5000p 0.000 5050p 1.800 6000p 1.800 6050p 0.000 7000p 0.000 7050p 1.800)
+Vab0 aqb0 0 PWL(0p 1.800 2000p 1.800 2050p 0.000 4000p 0.000 4050p 1.800 5000p 1.800 5050p 0.000 6000p 0.000 6050p 1.800 7000p 1.800 7050p 0.000)
+Vb0 bq0 0 PWL(0p 0.000 1000p 0.000 1050p 1.800 3000p 1.800 3050p 0.000 6000p 0.000 6050p 1.800)
+Vbb0 bqb0 0 PWL(0p 1.800 1000p 1.800 1050p 0.000 3000p 0.000 3050p 1.800 6000p 1.800 6050p 0.000)
+Va1 aq1 0 PWL(0p 0.000 2000p 0.000 2050p 1.800 4000p 1.800 4050p 0.000 5000p 0.000 5050p 1.800 6000p 1.800 6050p 0.000 7000p 0.000 7050p 1.800)
+Vab1 aqb1 0 PWL(0p 1.800 2000p 1.800 2050p 0.000 4000p 0.000 4050p 1.800 5000p 1.800 5050p 0.000 6000p 0.000 6050p 1.800 7000p 1.800 7050p 0.000)
+Vb1 bq1 0 PWL(0p 0.000 1000p 0.000 1050p 1.800 3000p 1.800 3050p 0.000 6000p 0.000 6050p 1.800)
+Vbb1 bqb1 0 PWL(0p 1.800 1000p 1.800 1050p 0.000 3000p 0.000 3050p 1.800 6000p 1.800 6050p 0.000)
+Va2 aq2 0 PWL(0p 0.000 2000p 0.000 2050p 1.800 4000p 1.800 4050p 0.000 5000p 0.000 5050p 1.800 6000p 1.800 6050p 0.000 7000p 0.000 7050p 1.800)
+Vab2 aqb2 0 PWL(0p 1.800 2000p 1.800 2050p 0.000 4000p 0.000 4050p 1.800 5000p 1.800 5050p 0.000 6000p 0.000 6050p 1.800 7000p 1.800 7050p 0.000)
+Vb2 bq2 0 PWL(0p 0.000 1000p 0.000 1050p 1.800 3000p 1.800 3050p 0.000 6000p 0.000 6050p 1.800)
+Vbb2 bqb2 0 PWL(0p 1.800 1000p 1.800 1050p 0.000 3000p 0.000 3050p 1.800 6000p 1.800 6050p 0.000)
+Va3 aq3 0 PWL(0p 0.000 2000p 0.000 2050p 1.800 4000p 1.800 4050p 0.000 5000p 0.000 5050p 1.800 6000p 1.800 6050p 0.000 7000p 0.000 7050p 1.800)
+Vab3 aqb3 0 PWL(0p 1.800 2000p 1.800 2050p 0.000 4000p 0.000 4050p 1.800 5000p 1.800 5050p 0.000 6000p 0.000 6050p 1.800 7000p 1.800 7050p 0.000)
+Vb3 bq3 0 PWL(0p 0.000 1000p 0.000 1050p 1.800 3000p 1.800 3050p 0.000 6000p 0.000 6050p 1.800)
+Vbb3 bqb3 0 PWL(0p 1.800 1000p 1.800 1050p 0.000 3000p 0.000 3050p 1.800 6000p 1.800 6050p 0.000)
+Vc0 c0 0 0
+Xg0 aqb0 bqb0 g0 NOR2X4
+Xt0 aqb0 bqb0 t0 NAND2X4
+Xp0 aq0 aqb0 bqb0 bq0 pb0 XOR2
+Xpi0 pb0 p0 INV2
+Xg1 aqb1 bqb1 g1 NOR2X4
+Xt1 aqb1 bqb1 t1 NAND2X4
+Xp1 aq1 aqb1 bqb1 bq1 pb1 XOR2
+Xpi1 pb1 p1 INV2
+Xg2 aqb2 bqb2 g2 NOR2X4
+Xt2 aqb2 bqb2 t2 NAND2X4
+Xp2 aq2 aqb2 bqb2 bq2 pb2 XOR2
+Xpi2 pb2 p2 INV2
+Xg3 aqb3 bqb3 g3 NOR2X4
+Xt3 aqb3 bqb3 t3 NAND2X4
+Xp3 aq3 aqb3 bqb3 bq3 pb3 XOR2
+Xpi3 pb3 p3 INV2
+Xc1 g0 t0 c0 cb1 CARRY1
+Xci1 cb1 c1 INV2
+Xc2 g0 g1 t0 t1 c0 cb2 CARRY2
+Xci2 cb2 c2 INV2
+Xc3 g0 g1 g2 t0 t1 t2 c0 cb3 CARRY3
+Xci3 cb3 c3 INV2
+Xc4 g0 g1 g2 g3 t0 t1 t2 t3 c0 cb4 CARRY4
+Xci4 cb4 c4 INV2
+.tran 1p 8n
+.control
+run
+set curplottitle="Ridhim-2025102075-Q3-PG-block"
+plot v(aq0) v(bq0)+2 v(p0)+4 v(g0)+6 v(t0)+8
+meas tran tp_p_r trig v(bq0) val=0.9 rise=1 targ v(p0) val=0.9 rise=1
+meas tran tp_p_f trig v(aq0) val=0.9 rise=1 targ v(p0) val=0.9 fall=1
+meas tran tp_g_r trig v(aq0) val=0.9 rise=1 targ v(g0) val=0.9 rise=1
+meas tran tp_g_f trig v(bq0) val=0.9 fall=1 targ v(g0) val=0.9 fall=1
+meas tran tp_t_r trig v(bq0) val=0.9 rise=1 targ v(t0) val=0.9 rise=1
+meas tran tp_t_f trig v(aq0) val=0.9 fall=1 targ v(t0) val=0.9 fall=1
+.endc
+.end

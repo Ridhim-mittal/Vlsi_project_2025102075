@@ -1,0 +1,27 @@
+Ridhim-2025102075 TSPC flip-flop setup time sweep
+.include ../models/tsmc180.txt
+.include ../cells/cells.sp
+Vdd vdd 0 1.8
+.param ts=300p
+Vclk clk 0 PULSE(0 1.8 975p 50p 50p 450p 1n)
+Vd d 0 PWL(0 0 {3n-ts-25p} 0 {3n-ts+25p} 1.8 {5n-ts-25p} 1.8 {5n-ts+25p} 0)
+Xdut d clk q qb TSPC
+Xlq q lq INV4
+Xlb qb lb INV2
+.tran 1p 5.9n
+.control
+foreach t 300p 200p 150p 120p 100p 90p 85p 80p 78p 76p 74p 72p 70p 65p 60p 50p 40p 30p 20p 10p
+alterparam ts = $t
+reset
+run
+echo "data-to-clock time = $t"
+meas tran tcq_rise trig v(clk) val=0.9 rise=3 targ v(q) val=0.9 td=2.5n rise=1
+meas tran tcq_fall trig v(clk) val=0.9 rise=5 targ v(q) val=0.9 td=4.5n fall=1
+end
+alterparam ts = 74p
+reset
+run
+set curplottitle="Ridhim-2025102075-Q4-DFF-setup"
+plot v(clk) v(d)+2 v(q)+4
+.endc
+.end

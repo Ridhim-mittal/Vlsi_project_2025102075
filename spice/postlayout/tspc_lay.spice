@@ -1,0 +1,69 @@
+* SPICE3 file created from tspc_lay.ext - technology: scmos
+
+.subckt tspc_lay q qb d clk gnd vdd
+M1000 a_19_36# clk a_101_180# vdd pfet w=1.44u l=0.18u
++  ad=1.4256p pd=4.86u as=0.9072p ps=4.14u
+M1001 vdd a_41_0# q vdd pfet w=1.44u l=0.18u
++  ad=5.4432p pd=16.74u as=1.4256p ps=4.86u
+M1002 a_54_0# a_22_0# a_41_0# Gnd nfet w=0.72u l=0.18u
++  ad=0.4536p pd=2.7u as=0.7128p ps=3.42u
+M1003 a_22_0# clk vdd vdd pfet w=0.72u l=0.18u
++  ad=0.7128p pd=3.42u as=0p ps=0u
+M1004 qb q gnd Gnd nfet w=0.72u l=0.18u
++  ad=0.7128p pd=3.42u as=3.4344p ps=13.86u
+M1005 gnd clk a_54_0# Gnd nfet w=0.72u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1006 qb q vdd vdd pfet w=1.44u l=0.18u
++  ad=1.4256p pd=4.86u as=0p ps=0u
+M1007 a_13_0# clk gnd Gnd nfet w=1.44u l=0.18u
++  ad=0.9072p pd=4.14u as=0p ps=0u
+M1008 a_22_0# a_19_36# a_13_0# Gnd nfet w=1.44u l=0.18u
++  ad=1.4256p pd=4.86u as=0p ps=0u
+M1009 a_19_36# d gnd Gnd nfet w=0.36u l=0.18u
++  ad=0.3969p pd=2.88u as=0p ps=0u
+M1010 vdd a_22_0# a_41_0# vdd pfet w=1.44u l=0.18u
++  ad=0p pd=0u as=1.4256p ps=4.86u
+M1011 gnd a_41_0# q Gnd nfet w=0.72u l=0.18u
++  ad=0p pd=0u as=0.7128p ps=3.42u
+M1012 a_101_180# d vdd vdd pfet w=1.44u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+C0 qb vdd 0.20fF
+C1 a_19_36# a_22_0# 0.21fF
+C2 a_41_0# vdd 0.29fF
+C3 clk d 0.62fF
+C4 qb d 0.01fF
+C5 q a_22_0# 0.19fF
+C6 a_41_0# d 0.31fF
+C7 vdd a_19_36# 0.20fF
+C8 q vdd 0.29fF
+C9 qb gnd 0.02fF
+C10 a_19_36# d 0.44fF
+C11 a_41_0# gnd 0.03fF
+C12 clk qb 0.09fF
+C13 vdd a_22_0# 0.24fF
+C14 q d 0.29fF
+C15 clk a_41_0# 0.28fF
+C16 qb a_41_0# 0.26fF
+C17 gnd a_19_36# 0.03fF
+C18 a_22_0# d 0.28fF
+C19 clk a_19_36# 0.98fF
+C20 q gnd 0.03fF
+C21 a_41_0# a_19_36# 0.09fF
+C22 q clk 0.38fF
+C23 vdd d 0.09fF
+C24 q qb 0.86fF
+C25 gnd a_22_0# 0.03fF
+C26 q a_41_0# 0.54fF
+C27 clk a_22_0# 1.08fF
+C28 a_41_0# a_22_0# 0.72fF
+C29 q a_19_36# 0.19fF
+C30 clk vdd 0.18fF
+C31 gnd Gnd 0.09fF
+C32 qb Gnd 0.01fF
+C33 q Gnd 0.01fF
+C34 d Gnd 0.01fF
+C35 vdd Gnd 0.03fF
+C36 a_19_36# Gnd 3.16fF
+C37 a_41_0# Gnd 4.17fF
+C38 a_22_0# Gnd 4.12fF
+.ends

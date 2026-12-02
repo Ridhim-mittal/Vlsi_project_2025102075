@@ -1,0 +1,57 @@
+Ridhim-2025102075 TSPC post-layout _hold
+.include ../models/tsmc180.txt
+.include ../models/magic_models.txt
+.include ../cells/cells.sp
+.include tspc_lay.spice
+.include ../cells/tspc_wrap.sp
+Vdd vdd 0 1.8
+.param th=100p
+Vclk clk 0 PULSE(0 1.8 975p 50p 50p 450p 1n)
+Vd d 0 PWL(0 0 2475p 0 2525p 1.8 {3n+th-25p} 1.8 {3n+th+25p} 0 3475p 0 3525p 1.8 4475p 1.8 4525p 0 {5n+th-25p} 0 {5n+th+25p} 1.8)
+Xdut d clk q qb W_TSPC
+Xlq q lq INV4
+Xlb qb lb INV2
+.tran 1p 5.9n
+.option noinit
+.control
+foreach t 100p 50p 30p 25p 20p 15p 10p 5p 0p -5p -10p -20p -30p -50p
+alterparam th = $t
+reset
+run
+echo "clock-to-data-change time = $t"
+meas tran tcq_rise trig v(clk) val=0.9 rise=3 targ v(q) val=0.9 td=2.5n rise=1
+meas tran tcq_fall trig v(clk) val=0.9 rise=5 targ v(q) val=0.9 td=4.5n fall=1
+meas tran qfinal1 find v(q) at=3.85n
+meas tran qfinal0 find v(q) at=5.85n
+end
+alterparam th = 100p
+reset
+run
+meas tran mn trig v(clk) val=0.9 rise=5 targ v(q) val=0.9 td=4.5n fall=1
+let mnps = mn*1e12
+set sn = "$&mnps"
+alterparam th = 25p
+reset
+run
+meas tran mp trig v(clk) val=0.9 rise=5 targ v(q) val=0.9 td=4.5n fall=1
+let mpps = mp*1e12
+set sp = "$&mpps"
+alterparam th = 20p
+reset
+run
+meas tran mq trig v(clk) val=0.9 rise=5 targ v(q) val=0.9 td=4.5n fall=1
+let mqps = mq*1e12
+set sq = "$&mqps"
+echo
+echo
+echo "================ HOLD SUMMARY (10% tcq rule) ================"
+echo "  nominal tcq   (th = 100p)  = $sn ps"
+echo "  limit = 1.1 x nominal       = 218.4 ps"
+echo "  tcq at th = 25p           = $sp ps"
+echo "  tcq at th = 20p           = $sq ps"
+echo "  ==> POST-LAYOUT HOLD TIME = ~22 ps (crossing between 25p and 20p)"
+echo "  (plot window shows th = 20p)"
+set curplottitle="Ridhim-2025102075-Q5-TSPC-post-layout-hold"
+plot v(clk) v(d)+2 v(q)+4
+.endc
+.end

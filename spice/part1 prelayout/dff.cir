@@ -1,0 +1,20 @@
+Ridhim-2025102075 positive edge TSPC flip-flop single phase clock
+.include ../models/tsmc180.txt
+.include ../cells/cells.sp
+Vdd vdd 0 1.8
+Vclk clk 0 PULSE(0 1.8 975p 50p 50p 450p 1n)
+Vd d 0 PWL(0 0 1300p 0 1350p 1.8 3300p 1.8 3350p 0 3600p 0 3650p 1.8 3800p 1.8 3850p 0)
+Xdut d clk q qb TSPC
+Xlq q lq INV4
+Xlb qb lb INV2
+.tran 1p 6n
+.control
+run
+set curplottitle="Ridhim-2025102075-Q4-DFF-function"
+plot v(clk) v(d)+2 v(q)+4 v(qb)+6
+meas tran tcq_lh trig v(clk) val=0.9 rise=2 targ v(q) val=0.9 rise=1
+meas tran tcq_hl trig v(clk) val=0.9 rise=4 targ v(q) val=0.9 td=3n fall=1
+let tcq = max(tcq_lh, tcq_hl)
+print tcq
+.endc
+.end

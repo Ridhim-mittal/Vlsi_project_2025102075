@@ -1,0 +1,183 @@
+* SPICE3 file created from carry4_lay.ext - technology: scmos
+
+.subckt carry4_lay cb g3 p2 p1 p0 c0 g0 g1 p3 g2 gnd vdd
+M1000 a_130_180# g3 cb vdd pfet w=3.6u l=0.18u
++  ad=7.9056p pd=19.44u as=3.564p ps=9.18u
+M1001 a_168_180# p1 vdd vdd pfet w=2.88u l=0.18u
++  ad=8.3592p pd=18u as=11.2752p ps=25.38u
+M1002 a_149_180# g2 a_130_180# vdd pfet w=3.6u l=0.18u
++  ad=7.6464p pd=16.56u as=0p ps=0u
+M1003 a_70_0# p1 a_51_0# Gnd nfet w=1.8u l=0.18u
++  ad=4.1796p pd=11.52u as=3.8232p ps=10.8u
+M1004 gnd g0 a_70_0# Gnd nfet w=1.44u l=0.18u
++  ad=4.5765p pd=15.48u as=0p ps=0u
+M1005 a_130_180# p3 vdd vdd pfet w=1.44u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1006 a_187_180# g0 a_168_180# vdd pfet w=3.6u l=0.18u
++  ad=9.072p pd=19.44u as=0p ps=0u
+M1007 a_149_180# p2 vdd vdd pfet w=2.16u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1008 cb g3 gnd Gnd nfet w=0.36u l=0.18u
++  ad=1.9764p pd=6.66u as=0p ps=0u
+M1009 a_89_0# p0 a_70_0# Gnd nfet w=1.8u l=0.18u
++  ad=1.134p pd=4.86u as=0p ps=0u
+M1010 vdd c0 a_187_180# vdd pfet w=3.6u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1011 a_51_0# g1 gnd Gnd nfet w=1.08u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1012 a_168_180# g1 a_149_180# vdd pfet w=3.6u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1013 a_51_0# p2 a_32_0# Gnd nfet w=1.8u l=0.18u
++  ad=0p pd=0u as=3.4668p ps=10.08u
+M1014 gnd c0 a_89_0# Gnd nfet w=1.8u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1015 vdd p0 a_187_180# vdd pfet w=3.6u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1016 a_32_0# g2 gnd Gnd nfet w=0.72u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1017 a_32_0# p3 cb Gnd nfet w=1.8u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+C0 a_130_180# g2 0.19fF
+C1 g3 g2 0.09fF
+C2 cb g1 0.19fF
+C3 a_168_180# vdd 0.43fF
+C4 p1 p2 0.81fF
+C5 a_187_180# vdd 0.52fF
+C6 cb c0 0.19fF
+C7 c0 p3 0.38fF
+C8 a_32_0# a_51_0# 0.23fF
+C9 p2 p0 0.19fF
+C10 a_149_180# p0 0.09fF
+C11 a_32_0# a_70_0# 0.09fF
+C12 g0 a_51_0# 0.21fF
+C13 a_70_0# g0 0.15fF
+C14 g3 a_70_0# 0.12fF
+C15 g2 g1 0.07fF
+C16 c0 g2 0.09fF
+C17 cb p2 0.19fF
+C18 p2 p3 0.09fF
+C19 p1 p0 0.81fF
+C20 a_149_180# p3 0.01fF
+C21 a_168_180# a_130_180# 0.27fF
+C22 g1 a_51_0# 0.25fF
+C23 a_187_180# a_130_180# 0.09fF
+C24 a_168_180# g0 0.13fF
+C25 g3 a_168_180# 0.09fF
+C26 c0 a_51_0# 0.09fF
+C27 a_187_180# g0 0.45fF
+C28 a_70_0# g1 0.01fF
+C29 g3 a_187_180# 0.19fF
+C30 cb p1 0.19fF
+C31 p2 g2 0.09fF
+C32 p1 p3 0.09fF
+C33 a_149_180# g2 0.14fF
+C34 a_70_0# c0 0.09fF
+C35 cb p0 0.19fF
+C36 p0 p3 0.09fF
+C37 cb gnd 0.02fF
+C38 p2 a_51_0# 0.09fF
+C39 a_130_180# vdd 0.67fF
+C40 a_168_180# g1 0.04fF
+C41 p1 g2 0.09fF
+C42 g0 vdd 0.09fF
+C43 a_187_180# g1 0.36fF
+C44 a_168_180# c0 0.09fF
+C45 g3 vdd 0.09fF
+C46 cb p3 0.13fF
+C47 a_187_180# c0 0.29fF
+C48 p0 g2 0.09fF
+C49 p1 a_51_0# 0.17fF
+C50 cb g2 0.09fF
+C51 p1 a_70_0# 0.12fF
+C52 p0 a_51_0# 0.09fF
+C53 p2 a_168_180# 0.09fF
+C54 p3 g2 0.19fF
+C55 a_149_180# a_168_180# 0.09fF
+C56 g1 vdd 0.09fF
+C57 p2 a_187_180# 0.19fF
+C58 a_149_180# a_187_180# 0.09fF
+C59 a_70_0# p0 0.19fF
+C60 c0 vdd 0.09fF
+C61 a_32_0# g0 0.01fF
+C62 gnd a_51_0# 0.05fF
+C63 g0 a_130_180# 0.09fF
+C64 g3 a_130_180# 0.16fF
+C65 a_70_0# gnd 0.06fF
+C66 cb a_51_0# 0.19fF
+C67 g3 g0 0.09fF
+C68 p1 a_168_180# 0.14fF
+C69 cb a_70_0# 0.19fF
+C70 p1 a_187_180# 0.19fF
+C71 a_168_180# p0 0.09fF
+C72 p2 vdd 0.09fF
+C73 a_149_180# vdd 0.39fF
+C74 a_187_180# p0 0.31fF
+C75 a_32_0# c0 0.09fF
+C76 g2 a_51_0# 0.09fF
+C77 a_130_180# g1 0.09fF
+C78 g0 g1 0.19fF
+C79 a_70_0# g2 0.09fF
+C80 cb a_168_180# 0.09fF
+C81 g3 g1 0.44fF
+C82 cb a_187_180# 0.09fF
+C83 c0 g0 0.09fF
+C84 g3 c0 0.19fF
+C85 p1 vdd 0.09fF
+C86 p0 vdd 0.09fF
+C87 a_32_0# p2 0.15fF
+C88 a_70_0# a_51_0# 0.31fF
+C89 a_168_180# g2 0.01fF
+C90 p2 a_130_180# 0.09fF
+C91 a_149_180# a_130_180# 0.34fF
+C92 p2 g0 0.09fF
+C93 a_149_180# g0 0.09fF
+C94 g3 p2 0.81fF
+C95 c0 g1 0.09fF
+C96 cb vdd 0.38fF
+C97 p3 vdd 0.09fF
+C98 a_32_0# p1 0.09fF
+C99 a_32_0# p0 0.09fF
+C100 p1 g0 0.09fF
+C101 g3 p1 0.19fF
+C102 p0 a_130_180# 0.09fF
+C103 g2 vdd 0.09fF
+C104 p2 g1 0.09fF
+C105 a_149_180# g1 0.17fF
+C106 g0 p0 0.09fF
+C107 g3 p0 0.19fF
+C108 p2 c0 0.19fF
+C109 a_149_180# c0 0.15fF
+C110 a_32_0# gnd 0.07fF
+C111 a_32_0# cb 0.36fF
+C112 a_32_0# p3 0.07fF
+C113 cb a_130_180# 0.09fF
+C114 a_130_180# p3 0.10fF
+C115 cb g0 0.56fF
+C116 a_168_180# a_187_180# 0.19fF
+C117 cb g3 0.41fF
+C118 p1 g1 0.09fF
+C119 g3 p3 0.09fF
+C120 p1 c0 0.19fF
+C121 p0 g1 0.09fF
+C122 a_149_180# p2 0.19fF
+C123 c0 p0 1.18fF
+C124 a_32_0# g2 0.16fF
+C125 gnd Gnd 0.07fF
+C126 p1 Gnd 0.01fF
+C127 cb Gnd 0.01fF
+C128 p2 Gnd 0.01fF
+C129 p3 Gnd 0.01fF
+C130 c0 Gnd 0.01fF
+C131 p0 Gnd 0.01fF
+C132 g0 Gnd 0.12fF
+C133 g1 Gnd 0.01fF
+C134 g2 Gnd 0.01fF
+C135 vdd Gnd 0.03fF
+C136 a_70_0# Gnd 1.70fF
+C137 a_51_0# Gnd 1.54fF
+C138 a_32_0# Gnd 1.30fF
+C139 a_187_180# Gnd 2.53fF
+C140 a_168_180# Gnd 0.52fF
+C141 a_149_180# Gnd 0.93fF
+C142 a_130_180# Gnd 0.74fF
+.ends

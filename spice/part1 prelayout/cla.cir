@@ -1,0 +1,49 @@
+Ridhim-2025102075 carry lookahead block
+.include ../models/tsmc180.txt
+.include ../cells/cells.sp
+Vdd vdd 0 1.8
+Vp0 p0 0 PWL(0p 1.800 8000p 1.800 8050p 0.000 16000p 0.000 16050p 1.800 18000p 1.800 18050p 0.000)
+Vpb0 pb0 0 PWL(0p 0.000 8000p 0.000 8050p 1.800 16000p 1.800 16050p 0.000 18000p 0.000 18050p 1.800)
+Vg0 g0 0 PWL(0p 0.000 10000p 0.000 10050p 1.800 14000p 1.800 14050p 0.000)
+Vp1 p1 0 PWL(0p 1.800 8000p 1.800 8050p 0.000 12000p 0.000 12050p 1.800 18000p 1.800 18050p 0.000)
+Vpb1 pb1 0 PWL(0p 0.000 8000p 0.000 8050p 1.800 12000p 1.800 12050p 0.000 18000p 0.000 18050p 1.800)
+Vg1 g1 0 PWL(0p 0.000 10000p 0.000 10050p 1.800 12000p 1.800 12050p 0.000)
+Vp2 p2 0 PWL(0p 1.800 8000p 1.800 8050p 0.000 12000p 0.000 12050p 1.800 18000p 1.800 18050p 0.000)
+Vpb2 pb2 0 PWL(0p 0.000 8000p 0.000 8050p 1.800 12000p 1.800 12050p 0.000 18000p 0.000 18050p 1.800)
+Vg2 g2 0 PWL(0p 0.000 10000p 0.000 10050p 1.800 12000p 1.800 12050p 0.000)
+Vp3 p3 0 PWL(0p 1.800 8000p 1.800 8050p 0.000 12000p 0.000 12050p 1.800 16000p 1.800 16050p 0.000)
+Vpb3 pb3 0 PWL(0p 0.000 8000p 0.000 8050p 1.800 12000p 1.800 12050p 0.000 16000p 0.000 16050p 1.800)
+Vg3 g3 0 PWL(0p 0.000 10000p 0.000 10050p 1.800 12000p 1.800 12050p 0.000 16000p 0.000 16050p 1.800 18000p 1.800 18050p 0.000)
+Vc0 c0 0 PWL(0p 0.000 2000p 0.000 2050p 1.800 4000p 1.800 4050p 0.000 6000p 0.000 6050p 1.800 10000p 1.800 10050p 0.000)
+Vc0b c0b 0 PWL(0p 1.800 2000p 1.800 2050p 0.000 4000p 0.000 4050p 1.800 6000p 1.800 6050p 0.000 10000p 0.000 10050p 1.800)
+Xc1 g0 p0 c0 cb1 CARRY1
+Xci1 cb1 c1 INV2
+Xc2 g0 g1 p0 p1 c0 cb2 CARRY2
+Xci2 cb2 c2 INV2
+Xc3 g0 g1 g2 p0 p1 p2 c0 cb3 CARRY3
+Xci3 cb3 c3 INV2
+Xc4 g0 g1 g2 g3 p0 p1 p2 p3 c0 cb4 CARRY4
+Xci4 cb4 c4 INV2
+Xs0 p0 pb0 c0 c0b s0 XOR2
+Xs1 p1 pb1 c1 cb1 s1 XOR2
+Xs2 p2 pb2 c2 cb2 s2 XOR2
+Xs3 p3 pb3 c3 cb3 s3 XOR2
+Xl0 s0 lo0 INVLOAD
+Xl1 s1 lo1 INVLOAD
+Xl2 s2 lo2 INVLOAD
+Xl3 s3 lo3 INVLOAD
+.tran 1p 20.0n
+.control
+run
+set curplottitle="Ridhim-2025102075-Q3-CLA-block"
+plot v(c0) v(c1)+2 v(c2)+4 v(c3)+6 v(c4)+8
+meas tran c1_r trig v(c0) val=0.9 rise=1 targ v(c1) val=0.9 rise=1
+meas tran c2_r trig v(c0) val=0.9 rise=1 targ v(c2) val=0.9 rise=1
+meas tran c3_r trig v(c0) val=0.9 rise=1 targ v(c3) val=0.9 rise=1
+meas tran c4_r trig v(c0) val=0.9 rise=1 targ v(c4) val=0.9 rise=1
+meas tran c1_f trig v(c0) val=0.9 fall=1 targ v(c1) val=0.9 fall=1
+meas tran c2_f trig v(c0) val=0.9 fall=1 targ v(c2) val=0.9 fall=1
+meas tran c3_f trig v(c0) val=0.9 fall=1 targ v(c3) val=0.9 fall=1
+meas tran c4_f trig v(c0) val=0.9 fall=1 targ v(c4) val=0.9 fall=1
+.endc
+.end

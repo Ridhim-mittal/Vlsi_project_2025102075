@@ -1,0 +1,122 @@
+* SPICE3 file created from carry3_lay.ext - technology: scmos
+
+.subckt carry3_lay p1 p2 g0 p0 c0 g1 cb g2 gnd vdd
+M1000 a_136_180# g0 a_117_180# vdd pfet w=2.88u l=0.18u
++  ad=7.2576p pd=16.56u as=6.5448p ps=15.12u
+M1001 a_0_0# g0 gnd Gnd nfet w=1.08u l=0.18u
++  ad=3.4344p pd=10.8u as=3.078p ps=11.16u
+M1002 a_98_180# p2 vdd vdd pfet w=1.44u l=0.18u
++  ad=5.832p pd=13.68u as=7.6464p ps=17.64u
+M1003 a_117_180# p1 vdd vdd pfet w=2.16u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1004 a_117_180# g1 a_98_180# vdd pfet w=2.88u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1005 a_13_0# p1 a_0_0# Gnd nfet w=1.44u l=0.18u
++  ad=2.916p pd=9.36u as=0p ps=0u
+M1006 a_89_0# p0 a_0_0# Gnd nfet w=1.44u l=0.18u
++  ad=0.9072p pd=4.14u as=0p ps=0u
+M1007 a_98_180# g2 cb vdd pfet w=2.88u l=0.18u
++  ad=0p pd=0u as=2.8512p ps=7.74u
+M1008 gnd g2 cb Gnd nfet w=0.36u l=0.18u
++  ad=0p pd=0u as=1.62p ps=5.94u
+M1009 gnd c0 a_89_0# Gnd nfet w=1.44u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1010 vdd p0 a_136_180# vdd pfet w=2.88u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1011 vdd c0 a_136_180# vdd pfet w=2.88u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1012 a_13_0# g1 gnd Gnd nfet w=0.72u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1013 cb p2 a_13_0# Gnd nfet w=1.44u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+C0 vdd g1 0.09fF
+C1 a_0_0# c0 0.01fF
+C2 a_98_180# g0 0.09fF
+C3 cb p2 0.21fF
+C4 p0 c0 0.37fF
+C5 a_98_180# a_117_180# 0.21fF
+C6 g0 g2 0.09fF
+C7 a_98_180# a_136_180# 0.09fF
+C8 p1 p2 0.65fF
+C9 a_117_180# g2 0.01fF
+C10 p2 a_13_0# 0.15fF
+C11 p1 cb 0.09fF
+C12 vdd p0 0.09fF
+C13 p0 g1 0.47fF
+C14 g0 c0 0.09fF
+C15 cb a_13_0# 0.09fF
+C16 a_98_180# p2 0.24fF
+C17 a_117_180# c0 0.09fF
+C18 a_136_180# c0 0.35fF
+C19 p1 a_13_0# 0.28fF
+C20 cb gnd 0.03fF
+C21 p2 g2 0.09fF
+C22 g0 vdd 0.09fF
+C23 a_0_0# p0 0.03fF
+C24 g0 g1 0.19fF
+C25 a_117_180# vdd 0.36fF
+C26 cb g2 0.45fF
+C27 a_117_180# g1 0.12fF
+C28 a_136_180# vdd 0.41fF
+C29 a_136_180# g1 0.19fF
+C30 gnd a_13_0# 0.05fF
+C31 p2 c0 0.09fF
+C32 p1 g2 0.09fF
+C33 a_0_0# g0 0.14fF
+C34 a_13_0# g2 0.09fF
+C35 g0 p0 0.65fF
+C36 p2 vdd 0.09fF
+C37 p1 c0 0.09fF
+C38 p2 g1 0.19fF
+C39 a_117_180# p0 0.09fF
+C40 a_98_180# g2 0.24fF
+C41 a_136_180# p0 0.35fF
+C42 a_13_0# c0 0.17fF
+C43 cb vdd 0.30fF
+C44 cb g1 0.01fF
+C45 p1 vdd 0.09fF
+C46 p1 g1 0.19fF
+C47 p2 a_0_0# 0.09fF
+C48 a_117_180# g0 0.19fF
+C49 a_136_180# g0 0.42fF
+C50 a_13_0# g1 0.16fF
+C51 p2 p0 0.19fF
+C52 cb a_0_0# 0.09fF
+C53 a_117_180# a_136_180# 0.19fF
+C54 p1 a_0_0# 0.13fF
+C55 a_98_180# vdd 0.31fF
+C56 cb p0 0.27fF
+C57 a_98_180# g1 0.37fF
+C58 p1 p0 0.19fF
+C59 a_13_0# a_0_0# 0.21fF
+C60 p2 g0 0.65fF
+C61 vdd g2 0.09fF
+C62 g1 g2 0.07fF
+C63 a_13_0# p0 0.09fF
+C64 a_117_180# p2 0.09fF
+C65 gnd a_0_0# 0.07fF
+C66 cb g0 0.09fF
+C67 p2 a_136_180# 0.19fF
+C68 vdd c0 0.09fF
+C69 g1 c0 0.19fF
+C70 p1 g0 0.19fF
+C71 a_98_180# p0 0.09fF
+C72 a_0_0# g2 0.09fF
+C73 p1 a_117_180# 0.22fF
+C74 a_13_0# g0 0.09fF
+C75 p0 g2 0.09fF
+C76 p1 a_136_180# 0.30fF
+C77 gnd Gnd 0.30fF
+C78 p1 Gnd 0.73fF
+C79 p2 Gnd 0.84fF
+C80 cb Gnd 0.01fF
+C81 p0 Gnd 0.01fF
+C82 g1 Gnd 0.01fF
+C83 g2 Gnd 0.01fF
+C84 vdd Gnd 0.03fF
+C85 a_13_0# Gnd 0.62fF
+C86 a_0_0# Gnd 1.10fF
+C87 a_136_180# Gnd 2.73fF
+C88 a_117_180# Gnd 1.17fF
+C89 a_98_180# Gnd 1.38fF
+.ends

@@ -1,0 +1,24 @@
+* SPICE3 file created from nand2x4_lay.ext - technology: scmos
+
+.subckt nand2x4_lay y b a gnd vdd
+M1000 y a vdd vdd pfet w=2.88u l=0.18u
++  ad=4.4064p pd=8.82u as=5.7024p ps=15.48u
+M1001 vdd b y vdd pfet w=2.88u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1002 a_13_0# b gnd Gnd nfet w=2.88u l=0.18u
++  ad=1.8144p pd=7.02u as=2.8512p ps=7.74u
+M1003 y a a_13_0# Gnd nfet w=2.88u l=0.18u
++  ad=2.8512p pd=7.74u as=0p ps=0u
+C0 vdd a 0.09fF
+C1 b y 0.57fF
+C2 b vdd 0.09fF
+C3 y vdd 0.10fF
+C4 gnd y 0.03fF
+C5 b a 0.50fF
+C6 y a 0.51fF
+C7 gnd Gnd 0.12fF
+C8 y Gnd 0.01fF
+C9 b Gnd 0.01fF
+C10 a Gnd 0.01fF
+C11 vdd Gnd 0.03fF
+.ends

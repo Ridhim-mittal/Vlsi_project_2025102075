@@ -1,0 +1,16 @@
+* SPICE3 file created from inv4_lay.ext - technology: scmos
+
+.subckt inv4_lay out in gnd vdd
+M1000 out in vdd vdd pfet w=2.88u l=0.18u
++  ad=2.8512p pd=7.74u as=2.8512p ps=7.74u
+M1001 out in gnd Gnd nfet w=1.44u l=0.18u
++  ad=1.4256p pd=4.86u as=1.4256p ps=4.86u
+C0 in out 0.68fF
+C1 out gnd 0.02fF
+C2 vdd out 0.30fF
+C3 in vdd 0.09fF
+C4 gnd Gnd 0.09fF
+C5 out Gnd 0.01fF
+C6 in Gnd 0.01fF
+C7 vdd Gnd 0.03fF
+.ends

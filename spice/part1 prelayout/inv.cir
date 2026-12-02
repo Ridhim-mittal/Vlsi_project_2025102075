@@ -1,0 +1,25 @@
+Ridhim-2025102075 unit inverter and load inverter
+.include ../models/tsmc180.txt
+.include ../cells/cells.sp
+Vdd vdd 0 1.8
+Vin in 0 DC 0 PULSE(0 1.8 0.5n 50p 50p 1n 2n)
+X1 in out INV1
+X2 out o2 INV4
+X3 in outl INVLOAD
+X4 outl o4 INVLOAD
+.control
+dc Vin 0 1.8 0.005
+set curplottitle="Ridhim-2025102075-Q3-inverter-VTC"
+plot v(out) v(outl) vs v(in)
+meas dc vm find v(in) when v(out)=0.9
+tran 1p 4n
+set curplottitle="Ridhim-2025102075-Q3-inverter-transient"
+plot v(in) v(out)+2 v(outl)+4
+meas tran tphl trig v(in) val=0.9 rise=1 targ v(out) val=0.9 fall=1
+meas tran tplh trig v(in) val=0.9 fall=1 targ v(out) val=0.9 rise=1
+meas tran tf_out trig v(out) val=1.62 fall=1 targ v(out) val=0.18 fall=1
+meas tran tr_out trig v(out) val=0.18 rise=1 targ v(out) val=1.62 rise=1
+let tp = (tphl + tplh) / 2
+print tp
+.endc
+.end

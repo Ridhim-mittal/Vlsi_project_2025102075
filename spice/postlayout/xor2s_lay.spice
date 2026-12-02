@@ -1,0 +1,42 @@
+* SPICE3 file created from xor2s_lay.ext - technology: scmos
+
+.subckt xor2s_lay out x yb xb y gnd vdd
+M1000 vdd x a_78_180# vdd pfet w=1.44u l=0.18u
++  ad=2.8512p pd=9.72u as=0.9072p ps=4.14u
+M1001 a_78_180# yb out vdd pfet w=1.44u l=0.18u
++  ad=0p pd=0u as=2.2032p ps=5.94u
+M1002 a_13_0# x gnd Gnd nfet w=0.72u l=0.18u
++  ad=0.4536p pd=2.7u as=1.4256p ps=6.84u
+M1003 a_41_0# yb out Gnd nfet w=0.72u l=0.18u
++  ad=0.4536p pd=2.7u as=1.1016p ps=4.5u
+M1004 out y a_50_180# vdd pfet w=1.44u l=0.18u
++  ad=0p pd=0u as=0.9072p ps=4.14u
+M1005 a_50_180# xb vdd vdd pfet w=1.44u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1006 out y a_13_0# Gnd nfet w=0.72u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1007 gnd xb a_41_0# Gnd nfet w=0.72u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+C0 x yb 0.78fF
+C1 out xb 0.19fF
+C2 vdd xb 0.09fF
+C3 y xb 0.73fF
+C4 x xb 0.19fF
+C5 out vdd 0.10fF
+C6 yb xb 0.66fF
+C7 y out 0.46fF
+C8 y vdd 0.09fF
+C9 out x 0.39fF
+C10 x vdd 0.09fF
+C11 y x 0.44fF
+C12 out yb 0.45fF
+C13 yb vdd 0.09fF
+C14 y yb 0.19fF
+C15 gnd out 0.03fF
+C16 gnd Gnd 0.08fF
+C17 out Gnd 0.01fF
+C18 x Gnd 0.01fF
+C19 yb Gnd 0.01fF
+C20 xb Gnd 0.01fF
+C21 vdd Gnd 0.03fF
+.ends

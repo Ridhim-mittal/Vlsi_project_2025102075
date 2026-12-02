@@ -1,0 +1,23 @@
+Ridhim-2025102075 sum block
+.include ../models/tsmc180.txt
+.include ../cells/cells.sp
+Vdd vdd 0 1.8
+Vp p 0 PWL(0p 0.000 3000p 0.000 3050p 1.800 6000p 1.800 6050p 0.000)
+Vpb pb 0 PWL(0p 1.800 3000p 1.800 3050p 0.000 6000p 0.000 6050p 1.800)
+Vc c 0 PWL(0p 0.000 1000p 0.000 1050p 1.800 2000p 1.800 2050p 0.000 4000p 0.000 4050p 1.800 5000p 1.800 5050p 0.000)
+Vcb cb 0 PWL(0p 1.800 1000p 1.800 1050p 0.000 2000p 0.000 2050p 1.800 4000p 1.800 4050p 0.000 5000p 0.000 5050p 1.800)
+Xs p pb c cb s XOR2
+Xl s lo INVLOAD
+Vclk clk 0 0
+Xr s clk q qb TSPC
+.tran 1p 8n
+.control
+run
+set curplottitle="Ridhim-2025102075-Q3-sum-block"
+plot v(p) v(c)+2 v(s)+4
+meas tran ts_c_r_p0 trig v(c) val=0.9 rise=1 targ v(s) val=0.9 rise=1
+meas tran ts_c_f_p0 trig v(c) val=0.9 fall=1 targ v(s) val=0.9 fall=1
+meas tran ts_c_r_p1 trig v(c) val=0.9 rise=2 targ v(s) val=0.9 fall=2
+meas tran ts_c_f_p1 trig v(c) val=0.9 fall=2 targ v(s) val=0.9 rise=3
+.endc
+.end

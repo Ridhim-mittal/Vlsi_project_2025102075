@@ -1,0 +1,33 @@
+* SPICE3 file created from nor2x4_lay.ext - technology: scmos
+
+.subckt nor2x4_lay b y a gnd vdd
+M1000 y b a_13_180# vdd pfet w=2.88u l=0.18u
++  ad=4.4064p pd=8.82u as=8.8128p ps=17.64u
+M1001 vdd a a_13_180# vdd pfet w=2.88u l=0.18u
++  ad=5.7024p pd=15.48u as=0p ps=0u
+M1002 a_13_180# a vdd vdd pfet w=2.88u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1003 a_13_180# b y vdd pfet w=2.88u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1004 y a gnd Gnd nfet w=1.44u l=0.18u
++  ad=2.2032p pd=5.94u as=2.8512p ps=9.72u
+M1005 gnd b y Gnd nfet w=1.44u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+C0 y vdd 0.10fF
+C1 a y 0.43fF
+C2 a_13_180# y 0.09fF
+C3 b vdd 0.18fF
+C4 a b 0.28fF
+C5 y gnd 0.02fF
+C6 b a_13_180# 0.64fF
+C7 b y 1.06fF
+C8 a vdd 0.18fF
+C9 a_13_180# vdd 0.21fF
+C10 a a_13_180# 0.54fF
+C11 gnd Gnd 0.09fF
+C12 y Gnd 0.01fF
+C13 b Gnd 0.01fF
+C14 a Gnd 0.01fF
+C15 vdd Gnd 0.03fF
+C16 a_13_180# Gnd 2.25fF
+.ends

@@ -1,0 +1,37 @@
+Ridhim-2025102075 SIMD carry gating cell NAND2X2 plus INV4
+.include ../models/tsmc180.txt
+.include ../cells/cells.sp
+Vdd vdd 0 1.8
+Vc4 c4 0 PWL(0 0 975p 0 1025p 1.8 1975p 1.8 2025p 0 2975p 0 3025p 1.8 4975p 1.8 5025p 0 5975p 0 6025p 1.8)
+Vm mode 0 PWL(0 0 3975p 0 4025p 1.8 6975p 1.8 7025p 0)
+Vg g 0 0
+Vp p 0 1.8
+Vpb pb 0 0
+Xmi mode modeb INV2
+Xcg c4 modeb cgb NAND2X2
+Xcgb cgb ch INV4
+Xc5 g p ch cb5 CARRY1
+Xc6 g g p p ch cb6 CARRY2
+Xc7 g g g p p p ch cb7 CARRY3
+Xc8 g g g g p p p p ch cb8 CARRY4
+Xi5 cb5 c5 INV2
+Xi6 cb6 c6 INV2
+Xi7 cb7 c7 INV2
+Xi8 cb8 c8 INV2
+Xs4 p pb ch cgb s4 XOR2
+Xl4 s4 lo4 INVLOAD
+.tran 1p 8n
+.control
+run
+set curplottitle="Ridhim-2025102075-II-Q2-carry-gate"
+plot v(c4) v(mode)+2 v(cgb)+4 v(ch)+6
+meas tran t_c4_rise trig v(c4) val=0.9 rise=1 targ v(ch) val=0.9 rise=1
+meas tran t_c4_fall trig v(c4) val=0.9 fall=1 targ v(ch) val=0.9 fall=1
+meas tran t_mode_rise trig v(mode) val=0.9 rise=1 targ v(ch) val=0.9 fall=2
+meas tran t_mode_fall trig v(mode) val=0.9 fall=1 targ v(ch) val=0.9 rise=3
+meas tran ch_max_mode1 max v(ch) from=4.5n to=6.95n
+meas tran ch_1n find v(ch) at=1.9n
+meas tran ch_2n find v(ch) at=2.9n
+meas tran ch_7n find v(ch) at=7.9n
+.endc
+.end

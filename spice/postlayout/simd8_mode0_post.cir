@@ -1,0 +1,169 @@
+Ridhim-2025102075 SIMD 8-bit adder mode 0 one 8-bit add post-layout
+.include ../models/tsmc180.txt
+.include ../models/magic_models.txt
+.include ../cells/cells.sp
+.include simd8_lay.spice
+Xlay s4 clk sq4 sqb4 b2 bq2 bqb2 aq4 aqb4 bqb4 bq4 pb4 b4 cgb ch c4 mqb aqb2 t2 c4q c4qb pb2 p2 c2 cb2 s2 g0 g1 g2 t0 t1 c0 cb3 aqb3 bqb3 g3 t3 a3 aq3 bq3 pb3 t4 c3 s3 sq3 sqb3 aq1 aqb1 bqb1 bq1 pb1 b1 s1 sq1 sqb1 p1 cb1 c1 s5 sq5 sqb5 p5 pb5 c5 cb5 g4 g5 g6 t5 t6 cb7 g7 t7 cb8 b6 bq6 bqb6 aqb5 bqb5 b5 bq5 aqb0 bqb0 a0 aq0 bq0 pb0 c0in c0b c8 c8q c8qb p7 pb7 c7 s7 a7 aq7 aqb7 s0 sq0 sqb0 ckm clksrc a2 aq2 a4 p4 modein mq sq2 sqb2 cb4 b3 p3 a1 s6 sq6 sqb6 p6 pb6 c6 cb6 aqb6 a6 aq6 aq5 a5 b0 p0 bqb7 bq7 b7 sq7 sqb7 0 vdd simd8_lay
+Vdd vdd 0 1.8
+Vclk clksrc 0 PWL(0p 0 3975p 0 4025p 1.8 5975p 1.8 6025p 0 7975p 0 8025p 1.8 9975p 1.8 10025p 0 11975p 0 12025p 1.8 13975p 1.8 14025p 0 15975p 0 16025p 1.8 17975p 1.8 18025p 0 19975p 0 20025p 1.8 21975p 1.8 22025p 0 23975p 0 24025p 1.8 25975p 1.8 26025p 0 27975p 0 28025p 1.8 29975p 1.8 30025p 0 31975p 0 32025p 1.8 33975p 1.8 34025p 0 35975p 0 36025p 1.8 37975p 1.8 38025p 0 39975p 0 40025p 1.8 41975p 1.8 42025p 0 43975p 0 44025p 1.8 45975p 1.8 46025p 0 47975p 0 48025p 1.8 49975p 1.8 50025p 0 51975p 0 52025p 1.8 53975p 1.8 54025p 0 55975p 0 56025p 1.8 57975p 1.8 58025p 0)
+Va0 a0 0 PWL(0p 0.000 2000p 0.000 2050p 1.800 14000p 1.800 14050p 0.000 18000p 0.000 18050p 1.800 22000p 1.800 22050p 0.000 30000p 0.000 30050p 1.800 34000p 1.800 34050p 0.000 46000p 0.000 46050p 1.800 50000p 1.800 50050p 0.000)
+Va1 a1 0 PWL(0p 0.000 2000p 0.000 2050p 1.800 42000p 1.800 42050p 0.000 46000p 0.000 46050p 1.800)
+Va2 a2 0 PWL(0p 0.000 2000p 0.000 2050p 1.800 38000p 1.800 38050p 0.000 46000p 0.000 46050p 1.800 50000p 1.800 50050p 0.000)
+Va3 a3 0 PWL(0p 0.000 2000p 0.000 2050p 1.800 42000p 1.800 42050p 0.000 46000p 0.000 46050p 1.800 50000p 1.800 50050p 0.000)
+Va4 a4 0 PWL(0p 0.000 2000p 0.000 2050p 1.800 42000p 1.800 42050p 0.000 46000p 0.000 46050p 1.800)
+Va5 a5 0 PWL(0p 0.000 2000p 0.000 2050p 1.800 38000p 1.800 38050p 0.000 46000p 0.000 46050p 1.800 50000p 1.800 50050p 0.000)
+Va6 a6 0 PWL(0p 0.000 2000p 0.000 2050p 1.800 42000p 1.800 42050p 0.000 46000p 0.000 46050p 1.800 50000p 1.800 50050p 0.000)
+Va7 a7 0 PWL(0p 0.000 2000p 0.000 2050p 1.800 38000p 1.800 38050p 0.000 42000p 0.000 42050p 1.800 50000p 1.800 50050p 0.000)
+Vb0 b0 0 PWL(0p 0.000 14000p 0.000 14050p 1.800 26000p 1.800 26050p 0.000 46000p 0.000 46050p 1.800 50000p 1.800 50050p 0.000)
+Vb1 b1 0 PWL(0p 0.000 46000p 0.000 46050p 1.800 50000p 1.800 50050p 0.000)
+Vb2 b2 0 PWL(0p 0.000 38000p 0.000 38050p 1.800 42000p 1.800 42050p 0.000 46000p 0.000 46050p 1.800)
+Vb3 b3 0 PWL(0p 0.000 38000p 0.000 38050p 1.800 42000p 1.800 42050p 0.000 46000p 0.000 46050p 1.800 50000p 1.800 50050p 0.000)
+Vb4 b4 0 PWL(0p 0.000 38000p 0.000 38050p 1.800 42000p 1.800 42050p 0.000 46000p 0.000 46050p 1.800)
+Vb5 b5 0 PWL(0p 0.000 38000p 0.000 38050p 1.800 42000p 1.800 42050p 0.000 46000p 0.000 46050p 1.800)
+Vb6 b6 0 PWL(0p 0.000 46000p 0.000 46050p 1.800 50000p 1.800 50050p 0.000)
+Vb7 b7 0 PWL(0p 0.000 42000p 0.000 42050p 1.800 50000p 1.800 50050p 0.000)
+Vc c0in 0 PWL(0p 0.000 6000p 0.000 6050p 1.800 10000p 1.800 10050p 0.000 26000p 0.000 26050p 1.800 42000p 1.800 42050p 0.000 46000p 0.000 46050p 1.800 50000p 1.800 50050p 0.000)
+Vm modein 0 DC 0.0
+Xl0 s0 lo0 INVLOAD
+Xl1 s1 lo1 INVLOAD
+Xl2 s2 lo2 INVLOAD
+Xl3 s3 lo3 INVLOAD
+Xl4 s4 lo4 INVLOAD
+Xl5 s5 lo5 INVLOAD
+Xl6 s6 lo6 INVLOAD
+Xl7 s7 lo7 INVLOAD
+.tran 1p 58n
+.control
+run
+set curplottitle="Ridhim-2025102075-II-Q3-simd-mode0-inputs-A-post-layout"
+plot v(clk) v(a0)+2 v(a1)+4 v(a2)+6 v(a3)+8 v(a4)+10 v(a5)+12 v(a6)+14 v(a7)+16
+set curplottitle="Ridhim-2025102075-II-Q3-simd-mode0-inputs-B-post-layout"
+plot v(clk) v(b0)+2 v(b1)+4 v(b2)+6 v(b3)+8 v(b4)+10 v(b5)+12 v(b6)+14 v(b7)+16 v(c0in)+18 v(modein)+20
+set curplottitle="Ridhim-2025102075-II-Q3-simd-mode0-outputs-post-layout"
+plot v(clk) v(sq0)+2 v(sq1)+4 v(sq2)+6 v(sq3)+8 v(sq4)+10 v(sq5)+12 v(sq6)+14 v(sq7)+16 v(c4q)+18 v(c8q)+20
+set curplottitle="Ridhim-2025102075-II-Q3-simd-mode0-critical-path-post-layout"
+plot v(aq0) v(g0)+2 v(s0)+4 v(s1)+6 v(s2)+8 v(s3)+10 v(c4)+12 v(s4)+14 v(s5)+16 v(s6)+18 v(s7)+20 v(c8)+22 xlimit 19.5n 28.0n
+meas tran c0r_s0 trig v(c0) val=0.9 td=8n rise=1 targ v(s0) val=0.9 td=8n cross=1
+meas tran c0r_s1 trig v(c0) val=0.9 td=8n rise=1 targ v(s1) val=0.9 td=8n cross=1
+meas tran c0r_s2 trig v(c0) val=0.9 td=8n rise=1 targ v(s2) val=0.9 td=8n cross=1
+meas tran c0r_s3 trig v(c0) val=0.9 td=8n rise=1 targ v(s3) val=0.9 td=8n cross=1
+meas tran c0r_c4 trig v(c0) val=0.9 td=8n rise=1 targ v(c4) val=0.9 td=8n cross=1
+meas tran c0r_s4 trig v(c0) val=0.9 td=8n rise=1 targ v(s4) val=0.9 td=8n cross=1
+meas tran c0r_s5 trig v(c0) val=0.9 td=8n rise=1 targ v(s5) val=0.9 td=8n cross=1
+meas tran c0r_s6 trig v(c0) val=0.9 td=8n rise=1 targ v(s6) val=0.9 td=8n cross=1
+meas tran c0r_s7 trig v(c0) val=0.9 td=8n rise=1 targ v(s7) val=0.9 td=8n cross=1
+meas tran c0r_c8 trig v(c0) val=0.9 td=8n rise=1 targ v(c8) val=0.9 td=8n cross=1
+meas tran c0f_s0 trig v(c0) val=0.9 td=12n fall=1 targ v(s0) val=0.9 td=12n cross=1
+meas tran c0f_s1 trig v(c0) val=0.9 td=12n fall=1 targ v(s1) val=0.9 td=12n cross=1
+meas tran c0f_s2 trig v(c0) val=0.9 td=12n fall=1 targ v(s2) val=0.9 td=12n cross=1
+meas tran c0f_s3 trig v(c0) val=0.9 td=12n fall=1 targ v(s3) val=0.9 td=12n cross=1
+meas tran c0f_c4 trig v(c0) val=0.9 td=12n fall=1 targ v(c4) val=0.9 td=12n cross=1
+meas tran c0f_s4 trig v(c0) val=0.9 td=12n fall=1 targ v(s4) val=0.9 td=12n cross=1
+meas tran c0f_s5 trig v(c0) val=0.9 td=12n fall=1 targ v(s5) val=0.9 td=12n cross=1
+meas tran c0f_s6 trig v(c0) val=0.9 td=12n fall=1 targ v(s6) val=0.9 td=12n cross=1
+meas tran c0f_s7 trig v(c0) val=0.9 td=12n fall=1 targ v(s7) val=0.9 td=12n cross=1
+meas tran c0f_c8 trig v(c0) val=0.9 td=12n fall=1 targ v(c8) val=0.9 td=12n cross=1
+meas tran gar_s0 trig v(aq0) val=0.9 td=20n rise=1 targ v(s0) val=0.9 td=20n cross=1
+meas tran gar_s1 trig v(aq0) val=0.9 td=20n rise=1 targ v(s1) val=0.9 td=20n cross=1
+meas tran gar_s2 trig v(aq0) val=0.9 td=20n rise=1 targ v(s2) val=0.9 td=20n cross=1
+meas tran gar_s3 trig v(aq0) val=0.9 td=20n rise=1 targ v(s3) val=0.9 td=20n cross=1
+meas tran gar_c4 trig v(aq0) val=0.9 td=20n rise=1 targ v(c4) val=0.9 td=20n cross=1
+meas tran gar_s4 trig v(aq0) val=0.9 td=20n rise=1 targ v(s4) val=0.9 td=20n cross=1
+meas tran gar_s5 trig v(aq0) val=0.9 td=20n rise=1 targ v(s5) val=0.9 td=20n cross=1
+meas tran gar_s6 trig v(aq0) val=0.9 td=20n rise=1 targ v(s6) val=0.9 td=20n cross=1
+meas tran gar_s7 trig v(aq0) val=0.9 td=20n rise=1 targ v(s7) val=0.9 td=20n cross=1
+meas tran gar_c8 trig v(aq0) val=0.9 td=20n rise=1 targ v(c8) val=0.9 td=20n cross=1
+meas tran gaf_s0 trig v(aq0) val=0.9 td=24n fall=1 targ v(s0) val=0.9 td=24n cross=1
+meas tran gaf_s1 trig v(aq0) val=0.9 td=24n fall=1 targ v(s1) val=0.9 td=24n cross=1
+meas tran gaf_s2 trig v(aq0) val=0.9 td=24n fall=1 targ v(s2) val=0.9 td=24n cross=1
+meas tran gaf_s3 trig v(aq0) val=0.9 td=24n fall=1 targ v(s3) val=0.9 td=24n cross=1
+meas tran gaf_c4 trig v(aq0) val=0.9 td=24n fall=1 targ v(c4) val=0.9 td=24n cross=1
+meas tran gaf_s4 trig v(aq0) val=0.9 td=24n fall=1 targ v(s4) val=0.9 td=24n cross=1
+meas tran gaf_s5 trig v(aq0) val=0.9 td=24n fall=1 targ v(s5) val=0.9 td=24n cross=1
+meas tran gaf_s6 trig v(aq0) val=0.9 td=24n fall=1 targ v(s6) val=0.9 td=24n cross=1
+meas tran gaf_s7 trig v(aq0) val=0.9 td=24n fall=1 targ v(s7) val=0.9 td=24n cross=1
+meas tran gaf_c8 trig v(aq0) val=0.9 td=24n fall=1 targ v(c8) val=0.9 td=24n cross=1
+meas tran par_s0 trig v(aq0) val=0.9 td=32n rise=1 targ v(s0) val=0.9 td=32n cross=1
+meas tran par_s1 trig v(aq0) val=0.9 td=32n rise=1 targ v(s1) val=0.9 td=32n cross=1
+meas tran par_s2 trig v(aq0) val=0.9 td=32n rise=1 targ v(s2) val=0.9 td=32n cross=1
+meas tran par_s3 trig v(aq0) val=0.9 td=32n rise=1 targ v(s3) val=0.9 td=32n cross=1
+meas tran par_c4 trig v(aq0) val=0.9 td=32n rise=1 targ v(c4) val=0.9 td=32n cross=1
+meas tran par_s4 trig v(aq0) val=0.9 td=32n rise=1 targ v(s4) val=0.9 td=32n cross=1
+meas tran par_s5 trig v(aq0) val=0.9 td=32n rise=1 targ v(s5) val=0.9 td=32n cross=1
+meas tran par_s6 trig v(aq0) val=0.9 td=32n rise=1 targ v(s6) val=0.9 td=32n cross=1
+meas tran par_s7 trig v(aq0) val=0.9 td=32n rise=1 targ v(s7) val=0.9 td=32n cross=1
+meas tran par_c8 trig v(aq0) val=0.9 td=32n rise=1 targ v(c8) val=0.9 td=32n cross=1
+meas tran paf_s0 trig v(aq0) val=0.9 td=36n fall=1 targ v(s0) val=0.9 td=36n cross=1
+meas tran paf_s1 trig v(aq0) val=0.9 td=36n fall=1 targ v(s1) val=0.9 td=36n cross=1
+meas tran paf_s2 trig v(aq0) val=0.9 td=36n fall=1 targ v(s2) val=0.9 td=36n cross=1
+meas tran paf_s3 trig v(aq0) val=0.9 td=36n fall=1 targ v(s3) val=0.9 td=36n cross=1
+meas tran paf_c4 trig v(aq0) val=0.9 td=36n fall=1 targ v(c4) val=0.9 td=36n cross=1
+meas tran paf_s4 trig v(aq0) val=0.9 td=36n fall=1 targ v(s4) val=0.9 td=36n cross=1
+meas tran paf_s5 trig v(aq0) val=0.9 td=36n fall=1 targ v(s5) val=0.9 td=36n cross=1
+meas tran paf_s6 trig v(aq0) val=0.9 td=36n fall=1 targ v(s6) val=0.9 td=36n cross=1
+meas tran paf_s7 trig v(aq0) val=0.9 td=36n fall=1 targ v(s7) val=0.9 td=36n cross=1
+meas tran paf_c8 trig v(aq0) val=0.9 td=36n fall=1 targ v(c8) val=0.9 td=36n cross=1
+let tpd_rise = c0r_s0
+let tpd_rise = max(tpd_rise, c0r_s1)
+let tpd_rise = max(tpd_rise, c0r_s2)
+let tpd_rise = max(tpd_rise, c0r_s3)
+let tpd_rise = max(tpd_rise, c0r_c4)
+let tpd_rise = max(tpd_rise, c0r_s4)
+let tpd_rise = max(tpd_rise, c0r_s5)
+let tpd_rise = max(tpd_rise, c0r_s6)
+let tpd_rise = max(tpd_rise, c0r_s7)
+let tpd_rise = max(tpd_rise, c0r_c8)
+let tpd_rise = max(tpd_rise, gar_s0)
+let tpd_rise = max(tpd_rise, gar_s1)
+let tpd_rise = max(tpd_rise, gar_s2)
+let tpd_rise = max(tpd_rise, gar_s3)
+let tpd_rise = max(tpd_rise, gar_c4)
+let tpd_rise = max(tpd_rise, gar_s4)
+let tpd_rise = max(tpd_rise, gar_s5)
+let tpd_rise = max(tpd_rise, gar_s6)
+let tpd_rise = max(tpd_rise, gar_s7)
+let tpd_rise = max(tpd_rise, gar_c8)
+let tpd_rise = max(tpd_rise, par_s0)
+let tpd_rise = max(tpd_rise, par_s1)
+let tpd_rise = max(tpd_rise, par_s2)
+let tpd_rise = max(tpd_rise, par_s3)
+let tpd_rise = max(tpd_rise, par_c4)
+let tpd_rise = max(tpd_rise, par_s4)
+let tpd_rise = max(tpd_rise, par_s5)
+let tpd_rise = max(tpd_rise, par_s6)
+let tpd_rise = max(tpd_rise, par_s7)
+let tpd_rise = max(tpd_rise, par_c8)
+let tpd_fall = c0f_s0
+let tpd_fall = max(tpd_fall, c0f_s1)
+let tpd_fall = max(tpd_fall, c0f_s2)
+let tpd_fall = max(tpd_fall, c0f_s3)
+let tpd_fall = max(tpd_fall, c0f_c4)
+let tpd_fall = max(tpd_fall, c0f_s4)
+let tpd_fall = max(tpd_fall, c0f_s5)
+let tpd_fall = max(tpd_fall, c0f_s6)
+let tpd_fall = max(tpd_fall, c0f_s7)
+let tpd_fall = max(tpd_fall, c0f_c8)
+let tpd_fall = max(tpd_fall, gaf_s0)
+let tpd_fall = max(tpd_fall, gaf_s1)
+let tpd_fall = max(tpd_fall, gaf_s2)
+let tpd_fall = max(tpd_fall, gaf_s3)
+let tpd_fall = max(tpd_fall, gaf_c4)
+let tpd_fall = max(tpd_fall, gaf_s4)
+let tpd_fall = max(tpd_fall, gaf_s5)
+let tpd_fall = max(tpd_fall, gaf_s6)
+let tpd_fall = max(tpd_fall, gaf_s7)
+let tpd_fall = max(tpd_fall, gaf_c8)
+let tpd_fall = max(tpd_fall, paf_s0)
+let tpd_fall = max(tpd_fall, paf_s1)
+let tpd_fall = max(tpd_fall, paf_s2)
+let tpd_fall = max(tpd_fall, paf_s3)
+let tpd_fall = max(tpd_fall, paf_c4)
+let tpd_fall = max(tpd_fall, paf_s4)
+let tpd_fall = max(tpd_fall, paf_s5)
+let tpd_fall = max(tpd_fall, paf_s6)
+let tpd_fall = max(tpd_fall, paf_s7)
+let tpd_fall = max(tpd_fall, paf_c8)
+let tpd_max = max(tpd_rise, tpd_fall)
+print tpd_rise tpd_fall tpd_max
+.endc
+.end
